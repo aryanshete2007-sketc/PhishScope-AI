@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--bg:#101a33;--panel:#19264a;--line:#31447a;--text:#eef2ff;--muted:#a9b6dc;--accent:#5ee0c0;--tone:#5ee0c0}
+*{box-sizing:border-box}
+body{margin:0;padding:2rem 1rem;background:radial-gradient(circle at 20% 0,#27386e,var(--bg) 55%) fixed;color:var(--text);font-family:"Segoe UI",system-ui,sans-serif}
+header,main{max-width:1040px;margin:0 auto}
+h1{margin:0;font-size:2.4rem}
+header p,.scores{color:var(--muted)}
+main{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem;align-items:start;margin-top:1.5rem}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.wide{grid-column:1/-1;overflow-x:auto}
+h2{margin:0 0 1rem;font-size:1.15rem}
+label{display:block;margin-bottom:1rem;color:var(--muted)}
+input,textarea{display:block;width:100%;margin-top:.4rem;padding:.8rem;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem}
+button{padding:.75rem 1.2rem;font:inherit;font-weight:600;background:var(--accent);color:#08231d;border:1px solid var(--accent);border-radius:8px;cursor:pointer}
+button:hover{filter:brightness(1.12)}
+.ghost{background:transparent;color:var(--accent)}
+.Suspicious{--tone:#ffc45c}.Phishing{--tone:#ff7b86}.error{color:#ff7b86}
+.gauge{display:grid;place-items:center;width:160px;height:160px;margin:auto;border-radius:50%;background:conic-gradient(var(--tone) calc(var(--score)*1%),var(--line) 0)}
+.gauge span{display:grid;place-items:center;width:128px;height:128px;border-radius:50%;background:var(--panel);font-size:3rem;font-weight:700}
+h3{text-align:center;font-size:1.6rem;margin:.8rem 0 0;color:var(--tone)}
+.scores{text-align:center}
+ul{list-style:none;padding:0}
+li{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+li b{color:var(--tone)}
+table{width:100%;border-collapse:collapse}
+td{padding:.6rem;border-top:1px solid var(--line)}
+@media(max-width:760px){main{grid-template-columns:1fr}}

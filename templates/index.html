@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishScope</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><h1>PhishScope</h1><p>Check an email before you trust it.</p></header>
+<main>
+ <form method="post" enctype="multipart/form-data" class="panel">
+  <h2>Email to check</h2>
+  <label>Sender address<input name="sender" id="sender" value="{{ sender }}" placeholder="name@example.com"></label>
+  <label>Message<textarea name="email" id="email" rows="10" placeholder="Paste the email text here">{{ email }}</textarea></label>
+  <label>Or upload a .eml file<input type="file" name="eml" accept=".eml"></label>
+  <div class="buttons">
+   <button>Check email</button>
+   <button type="button" class="ghost" id="phish">Try a phishing sample</button>
+   <button type="button" class="ghost" id="safe">Try a safe sample</button>
+  </div>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+ </form>
+
+ <section class="panel {{ r.verdict.split()[0] if r }}">
+  <h2>Result</h2>
+  {% if r %}
+   <div class="gauge" style="--score:{{ r.score }}"><span>{{ r.score }}</span></div>
+   <h3>{{ r.verdict }}</h3>
+   <p class="scores">Model {{ r.ml }}/100, security rules {{ r.rules }}/100</p>
+   <ul>{% for points, reason in r.reasons %}<li><span>{{ reason }}</span><b>+{{ points }}</b></li>
+    {% else %}<li>No rule warnings. Still check the sender yourself.</li>{% endfor %}</ul>
+  {% else %}
+   <p>Paste a message or upload a file, and the risk score and warnings will show here.</p>
+  {% endif %}
+ </section>
+
+ {% if history %}
+ <section class="panel wide">
+  <h2>Recent checks</h2>
+  <table>{% for h in history %}<tr><td>{{ h.name }}</td><td>{{ h.verdict }}</td><td>{{ h.score }}</td></tr>{% endfor %}</table>
+ </section>
+ {% endif %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
